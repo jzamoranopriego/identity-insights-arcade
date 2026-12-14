@@ -1026,15 +1026,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
     gap: 0 !important;
   }
   #musicCtrl .desktop-top-controls { display:none !important; }
-  #mobileSfxBtn {
-    display:inline-flex !important; align-items:center; justify-content:center;
-    width:32px; min-width:32px; height:32px; padding:0; border:1px solid rgba(0,212,255,.35);
-    border-radius:8px; background:rgba(0,5,20,.7); color:#00d4ff;
-    font:700 16px/1 var(--sans); letter-spacing:0;
-    cursor:pointer; backdrop-filter:blur(6px); touch-action:manipulation;
-  }
-  #mobileSfxBtn[aria-checked="false"] { color:rgba(0,212,255,.4); border-color:rgba(0,212,255,.15); }
-  #mobileSfxBtn:focus-visible { outline:2px solid #00d4ff; outline-offset:2px; }
+  #mobileSfxBtn { display:none !important; }
 
   /* ── Hide the current-step breadcrumb on mobile ── */
   #game-breadcrumb { display:none !important; }
@@ -1277,8 +1269,52 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
   #dm-grid .dm-cell { width:44px !important; height:44px !important; touch-action:manipulation; }
   #dm-tooltip { max-width:calc(100vw - 16px); }
 
-  .mobile-modal-close { display:inline-flex !important; align-items:center; justify-content:center; width:40px; height:40px; flex:0 0 40px; border:0; border-radius:50%; background:transparent; color:#e8f7ff; font-size:18px; line-height:1; cursor:pointer; touch-action:manipulation; }
-  .mobile-modal-close:focus-visible { outline:2px solid rgba(0,212,255,.7); outline-offset:1px; }
+  .mobile-modal-close {
+    position:absolute;
+    top:8px;
+    right:8px;
+    z-index:20;
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    flex:0 0 44px;
+    padding:0;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#e8f7ff;
+    font-size:20px;
+    line-height:1;
+    cursor:pointer;
+    touch-action:manipulation;
+    isolation:isolate;
+  }
+  .mobile-modal-close::before {
+    content:'';
+    position:absolute;
+    z-index:-1;
+    inset:7px;
+    border:1px solid rgba(0,212,255,.28);
+    border-radius:8px;
+    background:rgba(0,212,255,.07);
+    pointer-events:none;
+    transition:background .15s,border-color .15s;
+  }
+  .mobile-modal-close:active::before { background:rgba(0,212,255,.15); border-color:rgba(0,212,255,.55); }
+  .mobile-modal-close:focus-visible { outline:2px solid rgba(0,212,255,.75); outline-offset:-2px; }
+  #insight-json-modal > div,
+  #win-analysis-modal > div,
+  #assessment-detail-modal > div,
+  #dm-panel { position:relative; }
+  #ref-modal-box > .mobile-modal-close { top:4px !important; right:4px !important; }
+  #api-modal h2,
+  #insight-json-title,
+  #userflows-modal h2,
+  #win-analysis-modal h2,
+  #assessment-detail-modal #adm-title,
+  #dm-panel h2 { max-width:calc(100% - 48px); }
   .car-layout .phone-shell { zoom:.82 !important; }
   #musicCtrl button, #mini-stats-badge { min-height:44px !important; }
 
@@ -1317,7 +1353,7 @@ body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse
 #mobileSfxBtn { display:none; }
 
 </style>
-<meta name="glean-provenance" content="{&quot;generation_id&quot;:&quot;4aced64670e840399ef8d184b2b343cf.133&quot;,&quot;generated_at&quot;:&quot;2026-12-14T10:06:37Z&quot;,&quot;model&quot;:&quot;Glean Assistant 575.62&quot;}"></head>
+<meta name="glean-provenance" content="{&quot;generation_id&quot;:&quot;4aced64670e840399ef8d184b2b343cf.135&quot;,&quot;generated_at&quot;:&quot;2026-12-14T10:15:39Z&quot;,&quot;model&quot;:&quot;Glean Assistant 575.62&quot;}"></head>
 <body>
 <div id="particle-canvas"></div>
 <div id="musicCtrl" style="position:fixed;top:14px;right:14px;z-index:9999;display:flex;align-items:center;gap:8px;">
